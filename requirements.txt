@@ -1,1 +1,2 @@
-flet>=0.10.0
+Flask==2.3.0
+gunicorn==20.1.0

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        input, button { padding: 10px; margin: 5px; }
+        .expense-list { margin-top: 20px; }
+        .expense-item { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Expense Tracker</h1>
+        <input type="text" id="description" placeholder="Description">
+        <input type="number" id="amount" placeholder="Amount">
+        <button onclick="addExpense()">Add Expense</button>
+        
+        <div class="expense-list" id="expenses"></div>
+    </div>
+    
+    <script>
+        async function loadExpenses() {
+            const res = await fetch('/api/expenses');
+            const data = await res.json();
+            const html = data.expenses.map(e => 
+                `<div class="expense-item">${e.date} - ${e.description}: $${e.amount}</div>`
+            ).join('');
+            document.getElementById('expenses').innerHTML = html;
+        }
+        
+        async function addExpense() {
+            const desc = document.getElementById('description').value;
+            const amt = document.getElementById('amount').value;
+            await fetch('/api/expenses', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({description: desc, amount: amt})
+            });
+            loadExpenses();
+        }
+        
+        loadExpenses();
+    </script>
+</body>
+</html>
