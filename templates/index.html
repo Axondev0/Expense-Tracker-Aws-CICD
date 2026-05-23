@@ -1,47 +1,53 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Expense Tracker</title>
+    <title>SecureBank - Online Banking</title>
     <style>
-        body { font-family: Arial; margin: 20px; }
-        .container { max-width: 600px; margin: 0 auto; }
-        input, button { padding: 10px; margin: 5px; }
-        .expense-list { margin-top: 20px; }
-        .expense-item { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        header { background: rgba(0,0,0,0.3); padding: 20px; color: white; text-align: center; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .hero { color: white; text-align: center; margin-bottom: 50px; }
+        .hero h1 { font-size: 48px; margin-bottom: 20px; }
+        .hero p { font-size: 20px; margin-bottom: 30px; }
+        .btn { background: #667eea; color: white; padding: 15px 30px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        .btn:hover { background: #764ba2; }
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 50px; }
+        .feature { background: white; padding: 30px; border-radius: 10px; text-align: center; }
+        .feature h3 { margin-bottom: 10px; color: #667eea; }
+        footer { background: rgba(0,0,0,0.3); color: white; text-align: center; padding: 20px; margin-top: 50px; }
     </style>
 </head>
 <body>
+    <header>
+        <h2>SecureBank Online</h2>
+    </header>
+    
     <div class="container">
-        <h1>Expense Tracker</h1>
-        <input type="text" id="description" placeholder="Description">
-        <input type="number" id="amount" placeholder="Amount">
-        <button onclick="addExpense()">Add Expense</button>
+        <div class="hero">
+            <h1>Welcome to SecureBank</h1>
+            <p>Safe, Fast, and Reliable Banking</p>
+            <button class="btn">Open Account</button>
+        </div>
         
-        <div class="expense-list" id="expenses"></div>
+        <div class="features">
+            <div class="feature">
+                <h3>🔒 Secure</h3>
+                <p>256-bit encryption for all transactions</p>
+            </div>
+            <div class="feature">
+                <h3>⚡ Fast</h3>
+                <p>Instant transfers and payments</p>
+            </div>
+            <div class="feature">
+                <h3>📱 Mobile</h3>
+                <p>Bank from anywhere, anytime</p>
+            </div>
+        </div>
     </div>
     
-    <script>
-        async function loadExpenses() {
-            const res = await fetch('/api/expenses');
-            const data = await res.json();
-            const html = data.expenses.map(e => 
-                `<div class="expense-item">${e.date} - ${e.description}: $${e.amount}</div>`
-            ).join('');
-            document.getElementById('expenses').innerHTML = html;
-        }
-        
-        async function addExpense() {
-            const desc = document.getElementById('description').value;
-            const amt = document.getElementById('amount').value;
-            await fetch('/api/expenses', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({description: desc, amount: amt})
-            });
-            loadExpenses();
-        }
-        
-        loadExpenses();
-    </script>
+    <footer>
+        <p>&copy; 2026 SecureBank. All rights reserved.</p>
+    </footer>
 </body>
 </html>
